@@ -1,12 +1,12 @@
 # Task Tracker
 
-A simple Python command-line application for managing a task list stored in JSON.
-This project provides basic create/read/update/delete operations on tasks and persists them in a file under `data/tasks.json`.
+A simple Python command-line application for managing a task list stored in PostgreSQL.
+This project provides basic create/read/update/delete operations on tasks and persists them in a PostgreSQL database.
 
 ## Features
 
 - Add, edit, delete, and list tasks
-- Task persistence using a JSON datastore
+- Task persistence using a PostgreSQL database
 - Structured code with separate modules for database access, business logic, and models
 
 ## Prerequisites
@@ -43,44 +43,33 @@ This project provides basic create/read/update/delete operations on tasks and pe
 
 ### Docker Setup
 
-#### Building and running your application
+Create a `.env` file with `POSTGRES_USER`, `POSTGRES_DB`, `DB_PORT` and `DEBUG`, and put the database password in `run/secrets/db_password.txt`. Then run:
 
-Start the application by running docker compose in the project root folder:
-`docker compose up --build`.
+```bash
+docker compose run --rm app add "Buy milk"
+docker compose run --rm app list
+```
 
-Your application will be available at <http://localhost:8000>.
-
-#### Deploying your application to the cloud
-
-First, build your image, e.g.: `docker build -t myapp .`.
-If your cloud uses a different CPU architecture than your development
-machine (e.g., you are on a Mac M1 and your cloud provider is amd64),
-you'll want to build the image for that platform, e.g.:
-`docker build --platform=linux/amd64 -t myapp .`.
-
-Then, push it to your registry, e.g. `docker push myregistry.com/myapp`.
-
-Consult Docker's [getting started](https://docs.docker.com/go/get-started-sharing/)
-docs for more detail on building and pushing.
-
-#### References
-
-- [Docker's Python guide](https://docs.docker.com/language/python/)
+The database starts automatically.
 
 ## Configuration
 
-The application stores data in a postgreSQL database.
-config.py looks for the database password as a docker secret, and fallsback to an environment variable if not found.
+The application stores data in a PostgreSQL database.
+config.py looks for the database password as a docker secret, and falls back to an environment variable if not found.
 
 ## Usage
 
-Run the main script to interact with the tracker:
+Run commands from the project root folder:
 
 ```bash
-python main.py
+python -m src.main add "Buy milk" --description "Two cartons"
+python -m src.main list
+python -m src.main list --status todo
+python -m src.main update status {task_id} done
+python -m src.main remove {task_id}
 ```
 
-The CLI will prompt for commands such as `add`, `list`, `update`, and `delete`. Follow on-screen instructions.
+`update` also accepts `title` and `description` in place of `status`.
 
 Run the docker container using:
 
