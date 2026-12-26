@@ -60,7 +60,7 @@ class Config:
             else:
                 # In Debug/Windows mode, just print a warning
                 print(f"WARNING: Database secret not found ({e}).")
-                print("Debug mode detected. Ensure 'secrets/db_password.txt' exists.")
+                print("Debug mode detected. Ensure 'run/secrets/db_password.txt' exists.")
 
     @staticmethod
     def get_secret(secret_name, default=None, fallback_file=None):
@@ -72,7 +72,7 @@ class Config:
         # 2. Check Local Secrets folder (for Windows Dev)
         print(f"{secret_name} not found in Docker secrets. Checking local secrets folder...")
         if fallback_file:
-            local_path = Path(__file__).parent.parent / "secrets" / fallback_file
+            local_path = Path(__file__).parent.parent / "run" / "secrets" / fallback_file
             if local_path.exists():
                 return local_path.read_text().strip()
         print(f"{secret_name} not found in local secrets folder either.")
